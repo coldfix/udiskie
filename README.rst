@@ -2,7 +2,7 @@
 udiskie
 =======
 
-|Version| |License| |Translations|
+|Version| |License|
 
 *udiskie* is a udisks2_ front-end that allows to manage removable media such
 as CDs or flash drives from userspace.
