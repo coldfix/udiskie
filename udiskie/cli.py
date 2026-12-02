@@ -722,7 +722,7 @@ class Info(_EntryPoint):
         '<device>': Value('DEVICE'),
     })
 
-    def _init(self):
+    async def _init(self):
 
         config = self.config
         options = self.options
@@ -731,8 +731,16 @@ class Info(_EntryPoint):
             self.udisks,
             config=config.device_config)
 
+        success = True
         if options['<device>']:
-            devices = [self.udisks.find(path) for path in options['<device>']]
+            devices = []
+            for path in options['<device>']:
+                try:
+                    devices.append(self.udisks.find(path))
+                except FileNotFoundError:
+                    logging.getLogger(__name__).error(
+                        _('invalid device: {0}', path))
+                    success = False
         else:
             devices = mounter.get_all_handleable()
 
@@ -755,4 +763,4 @@ class Info(_EntryPoint):
             if matcher.match(device):
                 print(format_output(device))
 
-        return gather()
+        return [success]
