@@ -22,6 +22,13 @@ __all__ = [
 
 unpack_variant = GLib.Variant.unpack
 
+# Timeout for udisks operations (unlock, mount, ...). These may legitimately
+# take longer than the default DBus timeout of 25s, e.g. unlocking a slow
+# drive, unmounting with lots of unwritten data, or waiting for the user to
+# answer a polkit authentication prompt. On a timeout, the operation would
+# keep running in udisks while we wrongly report it as failed:
+NO_TIMEOUT = GLib.MAXINT
+
 
 async def call(proxy, method_name, signature, args, flags=0, timeout_msec=-1):
     """
@@ -112,8 +119,8 @@ class InterfaceProxy:
         interface = self._proxy.get_interface_name()
         return self.object.connect(interface, event, handler)
 
-    def call(self, method_name, signature='()', *args):
-        return call(self._proxy, method_name, signature, args)
+    def call(self, method_name, signature='()', *args, **kwargs):
+        return call(self._proxy, method_name, signature, args, **kwargs)
 
 
 class PropertiesProxy(InterfaceProxy):
@@ -178,9 +185,10 @@ class ObjectProxy:
         object_path = self.object_path
         return self.bus.connect(interface, event, object_path, handler)
 
-    async def call(self, interface_name, method_name, signature='()', *args):
+    async def call(self, interface_name, method_name, signature='()', *args,
+                   **kwargs):
         proxy = await self.get_interface(interface_name)
-        result = await proxy.call(method_name, signature, *args)
+        result = await proxy.call(method_name, signature, *args, **kwargs)
         return result
 
 
@@ -308,4 +316,5 @@ class MethodsProxy:
 
     def __getattr__(self, name):
         """Get a proxy for the specified method on this interface."""
-        return partial(self._object_proxy.call, self._interface_name, name)
+        return partial(self._object_proxy.call, self._interface_name, name,
+                       timeout_msec=NO_TIMEOUT)
