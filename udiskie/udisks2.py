@@ -754,6 +754,7 @@ class Daemon(Emitter):
                 'no-part-scan': ('b', options.get('no-part-scan')),
             })),
             [fd],
+            timeout_msec=dbus.NO_TIMEOUT,
         )
         await self._sync()
         return self[object_path]
