@@ -664,7 +664,7 @@ class Daemon(Emitter):
         Get a device proxy by device name or any mount path of the device.
 
         This searches through all accessible devices and compares device
-        path as well as mount paths.
+        path as well as mount paths. Returns ``None`` if no device is found.
         """
         if isinstance(path, Device):
             return path
@@ -673,7 +673,7 @@ class Daemon(Emitter):
                 self._log.debug(_('found device owning "{0}": "{1}"',
                                   path, device))
                 return device
-        raise FileNotFoundError(_('no device found owning "{0}"', path))
+        return None
 
     def __init__(self, proxy, version):
 

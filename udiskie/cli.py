@@ -731,18 +731,12 @@ class Info(_EntryPoint):
             self.udisks,
             config=config.device_config)
 
-        success = True
         if options['<device>']:
-            devices = []
-            for path in options['<device>']:
-                try:
-                    devices.append(self.udisks.find(path))
-                except FileNotFoundError:
-                    logging.getLogger(__name__).error(
-                        _('invalid device: {0}', path))
-                    success = False
+            devices = [(path, self.udisks.find(path))
+                       for path in options['<device>']]
         else:
-            devices = mounter.get_all_handleable()
+            devices = [(None, device)
+                       for device in mounter.get_all_handleable()]
 
         DeviceFilter = udiskie.config.DeviceFilter
         output = options['output']
@@ -759,8 +753,13 @@ class Info(_EntryPoint):
         filters = [_parse_filter(spec) for spec in options['filter']]
         matcher = DeviceFilter(dict(filters))
 
-        for device in devices:
-            if matcher.match(device):
+        success = True
+        for path, device in devices:
+            if device is None:
+                logging.getLogger(__name__).error(
+                    _('invalid device: {0}', path))
+                success = False
+            elif matcher.match(device):
                 print(format_output(device))
 
         return [success]

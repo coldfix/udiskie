@@ -96,11 +96,15 @@ class Mounter:
 
     def _find_device(self, device_or_path):
         """Find device object from path."""
-        return self.udisks.find(device_or_path)
+        device = self.udisks.find(device_or_path)
+        if device is None:
+            raise FileNotFoundError(
+                _('no device found owning "{0}"', device_or_path))
+        return device
 
     async def _find_device_losetup(self, device_or_path):
         try:
-            device = self.udisks.find(device_or_path)
+            device = self._find_device(device_or_path)
             return device, False
         except FileNotFoundError:
             if not os.path.isfile(device_or_path):
@@ -591,11 +595,8 @@ class Mounter:
         :param bool no_part_scan:
         :returns: the device object for the loop device
         """
-        try:
-            device = self.udisks.find(image)
-        except FileNotFoundError:
-            pass
-        else:
+        device = self.udisks.find(image)
+        if device is not None:
             self._log.info(_('not setting up {0}: already up', device))
             return device
         if not os.path.isfile(image):
