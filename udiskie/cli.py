@@ -722,7 +722,7 @@ class Info(_EntryPoint):
         '<device>': Value('DEVICE'),
     })
 
-    def _init(self):
+    async def _init(self):
 
         config = self.config
         options = self.options
@@ -732,9 +732,11 @@ class Info(_EntryPoint):
             config=config.device_config)
 
         if options['<device>']:
-            devices = [self.udisks.find(path) for path in options['<device>']]
+            devices = [(path, self.udisks.find(path))
+                       for path in options['<device>']]
         else:
-            devices = mounter.get_all_handleable()
+            devices = [(None, device)
+                       for device in mounter.get_all_handleable()]
 
         DeviceFilter = udiskie.config.DeviceFilter
         output = options['output']
@@ -751,8 +753,13 @@ class Info(_EntryPoint):
         filters = [_parse_filter(spec) for spec in options['filter']]
         matcher = DeviceFilter(dict(filters))
 
-        for device in devices:
-            if matcher.match(device):
+        success = True
+        for path, device in devices:
+            if device is None:
+                logging.getLogger(__name__).error(
+                    _('invalid device: {0}', path))
+                success = False
+            elif matcher.match(device):
                 print(format_output(device))
 
-        return gather()
+        return [success]

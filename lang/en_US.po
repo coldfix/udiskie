@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: udiskie 2.8.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 23:16+0100\n"
+"POT-Creation-Date: 2026-12-01 22:53-0700\n"
 "PO-Revision-Date: 2026-11-19 23:01+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -113,6 +113,12 @@ msgstr ""
 #: ../udiskie/cli.py:443
 msgid "Ignoring 'notify_command' in favor of 'event_hook'."
 msgstr "Ignoring 'notify_command' in favor of 'event_hook'."
+
+#: ../udiskie/cli.py:742
+#, fuzzy, python-brace-format
+#| msgid "setting up loop device {0}"
+msgid "invalid device: {0}"
+msgstr "setting up loop device {0}"
 
 #: ../udiskie/config.py:132
 msgid "Unknown matching attribute: {!r}"

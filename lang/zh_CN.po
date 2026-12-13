@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: udiskie 2.8.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-29 11:42+0200\n"
+"POT-Creation-Date: 2026-12-01 22:53-0700\n"
 "PO-Revision-Date: 2026-11-19 23:01+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese\n"
@@ -106,12 +106,17 @@ msgid ""
 "works, but may be removed in a future version. Please change your command "
 "line and config to use the new name."
 msgstr ""
-"'notify_command' 选项已更名为 'event_hook'。旧名称仍可使用，但未来版本可能"
-"会移除。请修改命令行和配置文件以使用新名称。"
+"'notify_command' 选项已更名为 'event_hook'。旧名称仍可使用，但未来版本可能会"
+"移除。请修改命令行和配置文件以使用新名称。"
 
 #: ../udiskie/cli.py:443
 msgid "Ignoring 'notify_command' in favor of 'event_hook'."
 msgstr "忽略 'notify_command' 而使用 'event_hook'。"
+
+#: ../udiskie/cli.py:742
+#, fuzzy, python-brace-format
+msgid "invalid device: {0}"
+msgstr "设置回环设备 {0}"
 
 #: ../udiskie/config.py:132
 msgid "Unknown matching attribute: {!r}"

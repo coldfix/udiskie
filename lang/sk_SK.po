@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: udiskie 2.8.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-29 11:42+0200\n"
+"POT-Creation-Date: 2026-12-01 22:53-0700\n"
 "PO-Revision-Date: 2026-11-19 23:01+0100\n"
 "Last-Translator: Jose Riha <jose1711@gmail.com>\n"
 "Language-Team: Slovak\n"
@@ -37,7 +37,8 @@ msgstr ""
 "    Upozorňujeme, že voľby v jednotlivých skupinách sa navzájom vylučujú.\n"
 "\n"
 "    Konfiguračný súbor môže byť vo formáte JSON alebo prednostne YAML.\n"
-"    Príklad nájdete v manuálovej stránke (alebo v doc/udiskie.8.txt v repozitári).\n"
+"    Príklad nájdete v manuálovej stránke (alebo v doc/udiskie.8.txt v "
+"repozitári).\n"
 "    "
 
 #: ../udiskie/cli.py:139
@@ -116,6 +117,11 @@ msgstr ""
 msgid "Ignoring 'notify_command' in favor of 'event_hook'."
 msgstr "Ignorujem 'notify_command' v prospech 'event_hook'."
 
+#: ../udiskie/cli.py:742
+#, fuzzy, python-brace-format
+msgid "invalid device: {0}"
+msgstr "nastavujem slučkové zariadenie {0}"
+
 #: ../udiskie/config.py:132
 msgid "Unknown matching attribute: {!r}"
 msgstr "Neznámy atribút pre vyhľadávanie: {!r}"
@@ -147,8 +153,7 @@ msgstr "Nepodarilo sa načítať {0!r}: {1}"
 #: ../udiskie/depend.py:59
 msgid ""
 "Missing runtime dependency GTK 3. Falling back to GTK 2 for password prompt"
-msgstr ""
-"Chýba závislosť GTK 3. Pre dialógové okno pre heslo použijem GTK 2"
+msgstr "Chýba závislosť GTK 3. Pre dialógové okno pre heslo použijem GTK 2"
 
 #: ../udiskie/depend.py:65
 msgid "X server not connected!"
