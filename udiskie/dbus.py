@@ -119,9 +119,8 @@ class InterfaceProxy:
         interface = self._proxy.get_interface_name()
         return self.object.connect(interface, event, handler)
 
-    def call(self, method_name, signature='()', *args, timeout_msec=-1):
-        return call(self._proxy, method_name, signature, args,
-                    timeout_msec=timeout_msec)
+    def call(self, method_name, signature='()', *args, **kwargs):
+        return call(self._proxy, method_name, signature, args, **kwargs)
 
 
 class PropertiesProxy(InterfaceProxy):
@@ -187,10 +186,9 @@ class ObjectProxy:
         return self.bus.connect(interface, event, object_path, handler)
 
     async def call(self, interface_name, method_name, signature='()', *args,
-                   timeout_msec=-1):
+                   **kwargs):
         proxy = await self.get_interface(interface_name)
-        result = await proxy.call(method_name, signature, *args,
-                                  timeout_msec=timeout_msec)
+        result = await proxy.call(method_name, signature, *args, **kwargs)
         return result
 
 
