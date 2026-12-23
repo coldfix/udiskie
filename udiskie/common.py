@@ -56,6 +56,9 @@ class Emitter:
 
 def samefile(a: str, b: str) -> bool:
     """Check if two paths represent the same file."""
+    # normpath('') is '.', so don't let empty paths match the current folder:
+    if not a or not b:
+        return False
     try:
         return os.path.samefile(a, b)
     except OSError:
