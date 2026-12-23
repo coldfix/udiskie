@@ -42,6 +42,7 @@ jobs:
       - run: python test/test_keyutils.py
       - run: python test/test_cache.py
       - run: python test/test_info.py
+      - run: python test/test_mount.py
 
       - uses: actions/upload-artifact@v7.0.2
         with: {name: dist, path: dist/}
