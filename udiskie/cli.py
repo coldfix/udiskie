@@ -587,7 +587,7 @@ class Mount(_EntryPoint):
 
         recursive = options['recursive']
         if options['<device>']:
-            tasks = [mounter.add(path, recursive=recursive)
+            tasks = [mounter.add(path, recursive=recursive, explicit=True)
                      for path in options['<device>']]
         else:
             tasks = [mounter.add_all(recursive=recursive)]
@@ -659,7 +659,7 @@ class Umount(_EntryPoint):
                         lock=options['lock'])
         if options['<device>']:
             strategy['force'] = options['force']
-            tasks = [mounter.remove(path, **strategy)
+            tasks = [mounter.remove(path, explicit=True, **strategy)
                      for path in options['<device>']]
         else:
             tasks = [mounter.remove_all(**strategy)]

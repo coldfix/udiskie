@@ -115,6 +115,8 @@ Daemon options
 
 Mount options
 -------------
+Any 'DEVICE' passed on the command line is mounted or unlocked, even if it would otherwise be ignored (e.g. internal drives or devices with an *ignore* rule).
+
 *-a, \--all*::
 	Mount all handled devices.
 
@@ -130,6 +132,8 @@ Mount options
 
 Unmount options
 ---------------
+Any 'DEVICE' passed on the command line is unmounted or locked, even if it would otherwise be ignored (see above).
+
 *-a, \--all*::
 	Unmount all handled devices.
 
@@ -252,6 +256,7 @@ device_config:
                             # on parent device
 
 - ignore:    true           # never mount/unmount or even show this in the GUI
+                            # (unless passed to udiskie-mount/udiskie-umount)
   automount: false          # show but do not automount this device
   options: []               # additional options to be passed when mounting
 

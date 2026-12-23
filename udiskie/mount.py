@@ -112,6 +112,16 @@ class Mounter:
         device = await self.losetup(device_or_path)
         return device, True
 
+    def _unignore(self, device):
+        """
+        Add an overriding rule to never ignore the given device.
+
+        Child devices inherit this unless one of the other rules matches the
+        child itself.
+        """
+        self._config.insert(0, IgnoreDevice({
+            'device_file': device.device_file, 'ignore': False}))
+
     @_error_boundary
     async def browse(self, device):
         """
@@ -324,15 +334,18 @@ class Mounter:
 
     # add/remove (unlock/lock or mount/unmount)
     @_error_boundary
-    async def add(self, device, recursive=None):
+    async def add(self, device, recursive=None, explicit=False):
         """
         Mount or unlock the device depending on its type.
 
         :param device: device object, block device path or mount path
         :param bool recursive: recursively mount and unlock child devices
+        :param bool explicit: handle this device even if a rule ignores it
         :returns: whether all attempted operations succeeded
         """
         device, created = await self._find_device_losetup(device)
+        if explicit:
+            self._unignore(device)
         if created and recursive is False:
             return device
         if device.is_filesystem:
@@ -404,7 +417,7 @@ class Mounter:
 
     @_error_boundary
     async def remove(self, device, force=False, detach=False, eject=False,
-                     lock=False):
+                     lock=False, explicit=False):
         """
         Unmount or lock the device depending on device type.
 
@@ -413,9 +426,12 @@ class Mounter:
         :param bool detach: detach the root drive
         :param bool eject: remove media from the root drive
         :param bool lock: lock the associated LUKS cleartext slave
+        :param bool explicit: handle this device even if a rule ignores it
         :returns: whether all attempted operations succeeded
         """
         device = self._find_device(device)
+        if explicit:
+            self._unignore(device)
         if device.is_filesystem:
             if device.is_mounted or not device.is_loop or detach is False:
                 success = await self.unmount(device)
